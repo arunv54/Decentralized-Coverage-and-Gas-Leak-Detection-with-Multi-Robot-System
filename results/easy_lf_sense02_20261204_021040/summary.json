@@ -1,0 +1,252 @@
+{
+  "duration_s": 180.01500000000001,
+  "n_releases": 3,
+  "period_s": 60.0,
+  "gmm_error_definition": "||theta_hat - theta||_2, theta = [mu1x, mu1y, s1^2, mu2x, mu2y, s2^2]",
+  "gmm_estimate_source": "all",
+  "gmm_error_threshold": 0.01,
+  "coverage_view": "cells of 0.05 m; covered = centre within 0.2 m of any robot since the release (reset at every release)",
+  "min_interrobot_distance_m": 0.1636,
+  "releases": [
+    {
+      "release": 1,
+      "t_start_s": 0.0,
+      "t_end_s": 59.961,
+      "true_theta": [
+        -1.036,
+        -0.342,
+        0.0494,
+        0.753,
+        0.107,
+        0.0528
+      ],
+      "final_theta_estimate": [
+        -1.0364,
+        -0.3425,
+        0.0493,
+        0.753,
+        0.1072,
+        0.0526
+      ],
+      "gmm_norm_error_final": 0.0007,
+      "gmm_norm_error_min": 0.00041,
+      "gmm_norm_error_final_all_robots_avg": 0.0007,
+      "time_to_gmm_error_below_threshold_s": 7.524,
+      "stays_below_threshold_after_first_crossing": false,
+      "both_fumes_detected_s": 2.343,
+      "arena_covered_fraction_end": 1.0,
+      "time_to_90pct_arena_covered_s": 14.949,
+      "min_interrobot_distance_m": 0.1636,
+      "fumes": [
+        {
+          "fume": 1,
+          "true_mean": [
+            -1.036,
+            -0.342
+          ],
+          "true_variance": 0.0494,
+          "final_mean_estimate_avg": [
+            -1.036,
+            -0.343
+          ],
+          "final_variance_estimate_avg": 0.0493,
+          "final_position_error_mean_m": 0.0007,
+          "final_position_error_max_m": 0.0013,
+          "final_variance_rel_error_mean": 0.0026,
+          "final_variance_rel_error_max": 0.0072,
+          "first_detection_s": 1.947,
+          "known_by_all_robots_s": 28.512,
+          "all_robots_within_5cm_15pct_s": 28.512,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 5,
+          "max_robots_within_2sigma_after_localized": 5,
+          "final_trackers": 0
+        },
+        {
+          "fume": 2,
+          "true_mean": [
+            0.753,
+            0.107
+          ],
+          "true_variance": 0.0528,
+          "final_mean_estimate_avg": [
+            0.753,
+            0.107
+          ],
+          "final_variance_estimate_avg": 0.0526,
+          "final_position_error_mean_m": 0.0012,
+          "final_position_error_max_m": 0.0026,
+          "final_variance_rel_error_mean": 0.0033,
+          "final_variance_rel_error_max": 0.0068,
+          "first_detection_s": 2.343,
+          "known_by_all_robots_s": 21.78,
+          "all_robots_within_5cm_15pct_s": 21.78,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 2,
+          "max_robots_within_2sigma_after_localized": 2,
+          "final_trackers": 0
+        }
+      ]
+    },
+    {
+      "release": 2,
+      "t_start_s": 59.994,
+      "t_end_s": 119.955,
+      "true_theta": [
+        -0.052,
+        -0.442,
+        0.0647,
+        -1.246,
+        0.615,
+        0.073
+      ],
+      "final_theta_estimate": [
+        -0.051,
+        -0.4422,
+        0.0652,
+        -1.2479,
+        0.6136,
+        0.0726
+      ],
+      "gmm_norm_error_final": 0.00262,
+      "gmm_norm_error_min": 0.00173,
+      "gmm_norm_error_final_all_robots_avg": 0.00262,
+      "time_to_gmm_error_below_threshold_s": 7.986,
+      "stays_below_threshold_after_first_crossing": false,
+      "both_fumes_detected_s": 6.3359999999999985,
+      "arena_covered_fraction_end": 1.0,
+      "time_to_90pct_arena_covered_s": 13.728,
+      "min_interrobot_distance_m": 0.17,
+      "fumes": [
+        {
+          "fume": 1,
+          "true_mean": [
+            -0.052,
+            -0.442
+          ],
+          "true_variance": 0.0647,
+          "final_mean_estimate_avg": [
+            -0.051,
+            -0.442
+          ],
+          "final_variance_estimate_avg": 0.0652,
+          "final_position_error_mean_m": 0.0015,
+          "final_position_error_max_m": 0.0043,
+          "final_variance_rel_error_mean": 0.0077,
+          "final_variance_rel_error_max": 0.0099,
+          "first_detection_s": 2.442,
+          "known_by_all_robots_s": 35.673,
+          "all_robots_within_5cm_15pct_s": 35.673,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 6,
+          "max_robots_within_2sigma_after_localized": 4,
+          "final_trackers": 0
+        },
+        {
+          "fume": 2,
+          "true_mean": [
+            -1.246,
+            0.615
+          ],
+          "true_variance": 0.073,
+          "final_mean_estimate_avg": [
+            -1.248,
+            0.614
+          ],
+          "final_variance_estimate_avg": 0.0726,
+          "final_position_error_mean_m": 0.0026,
+          "final_position_error_max_m": 0.0067,
+          "final_variance_rel_error_mean": 0.0057,
+          "final_variance_rel_error_max": 0.0457,
+          "first_detection_s": 6.3359999999999985,
+          "known_by_all_robots_s": 35.17800000000001,
+          "all_robots_within_5cm_15pct_s": 35.17800000000001,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 4,
+          "max_robots_within_2sigma_after_localized": 4,
+          "final_trackers": 0
+        }
+      ]
+    },
+    {
+      "release": 3,
+      "t_start_s": 119.988,
+      "t_end_s": 180.015,
+      "true_theta": [
+        0.979,
+        0.111,
+        0.0776,
+        -0.072,
+        0.355,
+        0.0762
+      ],
+      "final_theta_estimate": [
+        0.9791,
+        0.1112,
+        0.0773,
+        -0.0698,
+        0.3545,
+        0.0765
+      ],
+      "gmm_norm_error_final": 0.00227,
+      "gmm_norm_error_min": 0.00146,
+      "gmm_norm_error_final_all_robots_avg": 0.00227,
+      "time_to_gmm_error_below_threshold_s": 26.697,
+      "stays_below_threshold_after_first_crossing": true,
+      "both_fumes_detected_s": 3.0690000000000026,
+      "arena_covered_fraction_end": 1.0,
+      "time_to_90pct_arena_covered_s": 14.916,
+      "min_interrobot_distance_m": 0.1701,
+      "fumes": [
+        {
+          "fume": 1,
+          "true_mean": [
+            0.979,
+            0.111
+          ],
+          "true_variance": 0.0776,
+          "final_mean_estimate_avg": [
+            0.979,
+            0.111
+          ],
+          "final_variance_estimate_avg": 0.0773,
+          "final_position_error_mean_m": 0.0005,
+          "final_position_error_max_m": 0.0008,
+          "final_variance_rel_error_mean": 0.004,
+          "final_variance_rel_error_max": 0.008,
+          "first_detection_s": 2.937000000000012,
+          "known_by_all_robots_s": 48.807000000000016,
+          "all_robots_within_5cm_15pct_s": 48.807000000000016,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 4,
+          "max_robots_within_2sigma_after_localized": 2,
+          "final_trackers": 0
+        },
+        {
+          "fume": 2,
+          "true_mean": [
+            -0.072,
+            0.355
+          ],
+          "true_variance": 0.0762,
+          "final_mean_estimate_avg": [
+            -0.07,
+            0.354
+          ],
+          "final_variance_estimate_avg": 0.0765,
+          "final_position_error_mean_m": 0.0027,
+          "final_position_error_max_m": 0.0049,
+          "final_variance_rel_error_mean": 0.0041,
+          "final_variance_rel_error_max": 0.0085,
+          "first_detection_s": 3.0690000000000026,
+          "known_by_all_robots_s": 48.807000000000016,
+          "all_robots_within_5cm_15pct_s": 48.807000000000016,
+          "three_trackers_at_fume_s": null,
+          "max_robots_within_2sigma": 5,
+          "max_robots_within_2sigma_after_localized": 4,
+          "final_trackers": 0
+        }
+      ]
+    }
+  ]
+}

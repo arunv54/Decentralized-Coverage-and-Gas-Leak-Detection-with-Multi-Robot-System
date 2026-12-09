@@ -1,0 +1,24 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1796653041.341607309] [robotarium]: Initializing 10 robots to initial conditions...
+[INFO] [1796653072.569469478] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1796653073.072300528] [robotarium]: Starting Experiment
+Communication 0.2 m (sensing 0.2 m), corner start
+  10 robots, 180 s (5456 iterations), 3 releases of 60 s; sensing radius 0.2 m, communication 0.2 m; start: corner
+Hidden truth (the robots never see it):
+  release 1: mu1 = (-1.036, -0.342), s1^2 = 0.0494; mu2 = (0.753, 0.107), s2^2 = 0.0528
+  release 2: mu1 = (-0.052, -0.442), s1^2 = 0.0647; mu2 = (-1.246, 0.615), s2^2 = 0.0730
+  release 3: mu1 = (0.979, 0.111), s1^2 = 0.0776; mu2 = (-0.072, 0.355), s2^2 = 0.0762
+
+Communication 0.2 m (sensing 0.2 m), corner start — results (theta_hat = average over robots that know each fume)
+ release | both fumes found | time to err<1e-2 | err at end | sensed at end
+       1 |           12.1 s |           13.2 s |     0.0125 |           99%
+           actual   [-1.036, -0.342, 0.0494, 0.753, 0.107, 0.0528]
+           estimate [-1.024, -0.3397, 0.0465, 0.7529, 0.1076, 0.0527]
+       2 |            9.1 s |           10.1 s |     0.0029 |           99%
+           actual   [-0.052, -0.442, 0.0647, -1.246, 0.615, 0.073]
+           estimate [-0.053, -0.4418, 0.0652, -1.247, 0.6126, 0.0725]
+       3 |            2.9 s |           57.0 s |     0.0105 |          100%
+           actual   [0.979, 0.111, 0.0776, -0.072, 0.355, 0.0762]
+           estimate [0.979, 0.1115, 0.0772, -0.0621, 0.3518, 0.0753]
+min inter-robot distance (robot centres) 0.1019 m; compute per iteration: mean 9.11 ms, max 283.41 ms

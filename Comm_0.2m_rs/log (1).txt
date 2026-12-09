@@ -1,0 +1,24 @@
+/usr/local/lib/python3.10/dist-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+[INFO] [1796652113.543951619] [robotarium]: Initializing 10 robots to initial conditions...
+[INFO] [1796652146.161194321] [robotarium]: At initial conditions... Starting Experiment
+[INFO] [1796652146.672298029] [robotarium]: Starting Experiment
+Communication 0.2 m (sensing 0.2 m), random start
+  10 robots, 180 s (5456 iterations), 3 releases of 60 s; sensing radius 0.2 m, communication 0.2 m; start: random
+Hidden truth (the robots never see it):
+  release 1: mu1 = (-1.036, -0.342), s1^2 = 0.0494; mu2 = (0.753, 0.107), s2^2 = 0.0528
+  release 2: mu1 = (-0.052, -0.442), s1^2 = 0.0647; mu2 = (-1.246, 0.615), s2^2 = 0.0730
+  release 3: mu1 = (0.979, 0.111), s1^2 = 0.0776; mu2 = (-0.072, 0.355), s2^2 = 0.0762
+
+Communication 0.2 m (sensing 0.2 m), random start — results (theta_hat = average over robots that know each fume)
+ release | both fumes found | time to err<1e-2 | err at end | sensed at end
+       1 |            2.9 s |           19.3 s |     0.0019 |          100%
+           actual   [-1.036, -0.342, 0.0494, 0.753, 0.107, 0.0528]
+           estimate [-1.0352, -0.3409, 0.0492, 0.7539, 0.1079, 0.0528]
+       2 |            2.9 s |            7.9 s |     0.0143 |          100%
+           actual   [-0.052, -0.442, 0.0647, -1.246, 0.615, 0.073]
+           estimate [-0.0514, -0.4414, 0.0647, -1.2431, 0.6011, 0.0717]
+       3 |            2.9 s |           39.0 s |     0.0057 |           99%
+           actual   [0.979, 0.111, 0.0776, -0.072, 0.355, 0.0762]
+           estimate [0.9836, 0.1085, 0.0792, -0.0707, 0.3541, 0.0765]
+min inter-robot distance (robot centres) 0.1581 m; compute per iteration: mean 9.37 ms, max 102.02 ms
