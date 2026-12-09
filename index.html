@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decentralized Coverage and Gas Leak Detection with Multi-Robot System</title>
+  <meta name="description" content="A Cornell MAE 6870 project on decentralized gas plume estimation and coverage, evaluated in simulation and on the Robotarium.">
+  <style>
+    :root {
+      --accent: #9b2426;
+      --ink: #282625;
+      --muted: #5f5955;
+      --line: #ded7d2;
+      --surface: #fff;
+      --paper: #fbf9f7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    .wrap { width: min(100% - 2rem, 57rem); margin-inline: auto; }
+    header { padding: 2.75rem 0 2.25rem; color: white; background: var(--accent); }
+    header a { color: inherit; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; }
+    h1, h2, h3 { line-height: 1.18; text-wrap: balance; }
+    h1 { margin: 1.25rem 0 .6rem; max-width: 23ch; font-size: clamp(2rem, 6vw, 3.5rem); }
+    h2 { margin: 0 0 .8rem; color: var(--accent); font-size: clamp(1.5rem, 3vw, 2rem); }
+    h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
+    header p, .card p { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    section { margin-block: 2.5rem; scroll-margin-top: 1rem; }
+    figure { margin: 1.4rem 0; }
+    img, video { display: block; width: 100%; height: auto; border-radius: .65rem; }
+    video { background: var(--ink); }
+    figcaption, .note { color: var(--muted); font-size: .95rem; }
+    figcaption { margin-top: .45rem; }
+    li + li { margin-top: .4rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    .card, .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
+    .card { padding: 1.05rem 1.15rem; }
+    .card img { margin: .75rem 0; }
+    .card .links { margin-top: .6rem; }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    table { width: 100%; min-width: 31rem; border-collapse: collapse; }
+    th, td { padding: .6rem .75rem; text-align: left; }
+    thead { background: var(--accent); color: #fff; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    footer { padding: 1rem 0 2rem; color: var(--muted); border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Project sections">
+        <a href="#method">Method</a>
+        <a href="#simulations">Simulations</a>
+        <a href="#robotarium">Robotarium</a>
+        <a href="#resources">Poster and code</a>
+      </nav>
+      <h1>Decentralized Coverage and Gas Leak Detection with Multi-Robot System</h1>
+      <p>Arunkumar V · Cornell University · MAE 6870, Fall 2026</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <figure>
+      <img src="docs/images/robotarium-cover.png" width="1216" height="720"
+        alt="Overhead view of ten mobile robots in the Robotarium arena, with circles marking regions of interest.">
+      <figcaption>Overhead view of the Robotarium experiment.</figcaption>
+    </figure>
+
+    <section aria-labelledby="overview">
+      <h2 id="overview">In one minute</h2>
+      <p>Ten robots search a 3.2 m × 2.0 m arena for two hidden gas plumes, estimate each plume’s center and spread, and cover as much of the arena as possible. The simulated plumes change location every 60 seconds over three releases. Each robot samples concentration at its own position and shares information with neighbors in range. The team operates without a central controller.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">How each robot works</h2>
+      <ol>
+        <li>Sample concentration and share readings and visited areas with nearby robots.</li>
+        <li>Detect candidate plumes with a grid fit. Track their centers and spread with an extended Kalman filter and refine the estimates with a least-squares fit to shared measurements.</li>
+        <li>Use Lloyd coverage to space out and a frontier term to move toward areas that have gone unsensed. A barrier filter helps maintain separation.</li>
+        <li>Reset the estimates and coverage map at each scheduled release, then search again.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="simulations">
+      <h2 id="simulations">Simulation results</h2>
+      <p>With 0.4 m communication, the team’s estimation error first fell below 0.01 within 27 seconds in all six releases across the two start layouts. With 0.2 m communication, five of six releases crossed that threshold. The second release of the corner run missed it.</p>
+      <div class="table-wrap" role="region" aria-label="Simulation results by release" tabindex="0">
+        <table aria-describedby="metric-note">
+          <thead>
+            <tr><th scope="col">Communication and start</th><th scope="col">Release 1</th><th scope="col">Release 2</th><th scope="col">Release 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0.4 m · Random</th><td>7.5 s</td><td>8.0 s</td><td>26.7 s</td></tr>
+            <tr><th scope="row">0.4 m · Corner</th><td>13.3 s</td><td>9.1 s</td><td>16.6 s</td></tr>
+            <tr><th scope="row">0.2 m · Random</th><td>19.0 s</td><td>14.5 s</td><td>29.8 s</td></tr>
+            <tr><th scope="row">0.2 m · Corner</th><td>24.0 s</td><td>Not reached</td><td>58.0 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" id="metric-note">Time from each release until the estimated Gaussian mixture parameters first reach an L2 error below 0.01. Both communication settings use a 0.2 m sensing footprint for coverage.</p>
+
+      <h3>Watch the four runs</h3>
+      <p>Each animation is about 27 MB and opens on its own page. Use Play or drag the time slider to inspect the robots, plume estimates, and coverage.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>0.4 m communication · Random start</h3>
+          <img src="results/easy_lf_sense02_20261204_021040/trajectories.png" loading="lazy" alt="Robot trajectories for the 0.4 m communication run with a random start.">
+          <p class="links"><a href="results/easy_lf_sense02_20261204_021040/animation.html">Play random-start simulation</a> · <a href="results/easy_lf_sense02_20261204_021040/summary.json">Run data</a></p>
+        </article>
+        <article class="card">
+          <h3>0.4 m communication · Corner start</h3>
+          <img src="results/easy_lf_sense02_corner_20261204_021040/trajectories.png" loading="lazy" alt="Robot trajectories for the 0.4 m communication run with a corner start.">
+          <p class="links"><a href="results/easy_lf_sense02_corner_20261204_021040/animation.html">Play corner-start simulation</a> · <a href="results/easy_lf_sense02_corner_20261204_021040/summary.json">Run data</a></p>
+        </article>
+        <article class="card">
+          <h3>0.2 m communication · Random start</h3>
+          <img src="results/easy_lf_comm02_20261204_021040/trajectories.png" loading="lazy" alt="Robot trajectories for the 0.2 m communication run with a random start.">
+          <p class="links"><a href="results/easy_lf_comm02_20261204_021040/animation.html">Play random-start simulation</a> · <a href="results/easy_lf_comm02_20261204_021040/summary.json">Run data</a></p>
+        </article>
+        <article class="card">
+          <h3>0.2 m communication · Corner start</h3>
+          <img src="results/easy_lf_comm02_corner_20261204_021040/trajectories.png" loading="lazy" alt="Robot trajectories for the 0.2 m communication run with a corner start.">
+          <p class="links"><a href="results/easy_lf_comm02_corner_20261204_021040/animation.html">Play corner-start simulation</a> · <a href="results/easy_lf_comm02_corner_20261204_021040/summary.json">Run data</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="robotarium">
+      <h2 id="robotarium">Robotarium experiments</h2>
+      <p>The physical robots ran the controller with a 0.2 m communication range and a modeled gas field. Across the random and corner starts, the experiment logs report 99–100% arena coverage at the end of each release.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Random start</h3>
+          <video controls playsinline preload="none" aria-label="Robotarium random-start experiment">
+            <source src="Comm_0.2m_rs/robotarium_video%20%282%29.mp4" type="video/mp4">
+            <a href="Comm_0.2m_rs/robotarium_video%20%282%29.mp4">Open the random-start video</a>
+          </video>
+          <p class="links"><a href="Comm_0.2m_rs/comm02_random_summary.txt">Random-start experiment summary</a></p>
+        </article>
+        <article class="card">
+          <h3>Corner start</h3>
+          <video controls playsinline preload="none" aria-label="Robotarium corner-start experiment">
+            <source src="Comm_0.2m_cs/robotarium_video%20%282%29.mp4" type="video/mp4">
+            <a href="Comm_0.2m_cs/robotarium_video%20%282%29.mp4">Open the corner-start video</a>
+          </video>
+          <p class="links"><a href="Comm_0.2m_cs/comm02_corner_summary.txt">Corner-start experiment summary</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="resources">
+      <h2 id="resources">Poster and code</h2>
+      <p><a href="poster/MAE6870_poster_42x30_preview.pdf">Project poster (PDF)</a> · <a href="https://github.com/arunv54/Decentralized-Coverage-and-Gas-Leak-Detection-with-Multi-Robot-System">Source code on GitHub</a> · <a href="https://arunv54.github.io/portfolio/#projects">Back to portfolio</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">MAE 6870 Engineering Collective Intelligence · Sibley School of Mechanical and Aerospace Engineering</div></footer>
+</body>
+</html>
